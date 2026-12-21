@@ -2,8 +2,7 @@
   const recipe = {
     id: 38,
     title: "Paravannam",
-    description:
-      "Creamy Instant Pot South Indian rice pudding made with extra creamy oat milk, jaggery, and ghee-sautéed cashews.",
+    description: "Creamy oat milk rice pudding with jaggery and cashews.",
     category: "dessert",
     tags: ["gluten-free", "caffeine-free"],
     time: "30 min",

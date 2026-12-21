@@ -74,6 +74,10 @@ Ingredients can be stored as either plain strings or structured objects `{ amoun
 
 3. Place the image (if any) in `images/` (see [Generating Recipe Images](#generating-recipe-images) below).
 
+### Writing Descriptions
+
+- Keep `description` short and punchy (under ~65 characters) so it fits within the recipe card's 2-line clamp (`.recipe-description` in `styles.css`) without truncating.
+
 ### Writing Instructions
 
 - Keep steps brief, direct, and unlabeled—avoid `"Label: ..."` prefixes (for example, prefer shorter individual steps like in `recipes/egg-curry.js` over fewer verbose ones).
