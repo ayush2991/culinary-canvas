@@ -9,7 +9,7 @@
     time: "5 min",
     servings: "1",
     difficulty: "Easy",
-    image: "images/iced-beetroot-rose-latte.png",
+    image: "images/iced-beetroot-rose-latte.jpg",
     references: [],
     ingredients: [
       { amount: 1, unit: "tsp", rest: "beetroot powder" },

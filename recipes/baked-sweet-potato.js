@@ -9,7 +9,7 @@
         servings: "2",
         difficulty: "Easy",
         references: ["https://www.loveandlemons.com/baked-sweet-potato/"],
-        image: "images/baked-sweet-potato.jpeg",
+        image: "images/baked-sweet-potato.jpg",
         ingredients: [
             { amount: 2, unit: '', rest: 'sweet potatoes' },
             { amount: null, unit: '', rest: 'butter or vegan butter, for serving', note: 'optional' },

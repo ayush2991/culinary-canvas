@@ -9,7 +9,7 @@
     time: "20 min",
     servings: "4",
     difficulty: "Easy",
-    image: "images/refried-bean-dip.png",
+    image: "images/refried-bean-dip.jpg",
     references: ["images/bean-dip-reference.png"],
     ingredients: [
       { amount: null, unit: '', rest: 'Oil', note: 'a little bit' },

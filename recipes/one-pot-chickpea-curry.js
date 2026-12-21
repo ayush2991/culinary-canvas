@@ -8,7 +8,7 @@
     time: "45 min",
     servings: "3",
     difficulty: "Easy",
-    image: "images/one-pot-chickpea-curry.png",
+    image: "images/one-pot-chickpea-curry.jpg",
     references: [],
     ingredients: [
       {

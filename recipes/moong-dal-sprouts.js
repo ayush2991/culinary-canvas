@@ -8,7 +8,7 @@
     time: "2 days",
     servings: "3",
     difficulty: "Easy",
-    image: "images/moong-dal-sprout-chaat.png",
+    image: "images/moong-dal-sprout-chaat.jpg",
     references: [],
     ingredients: [
       { amount: 100, unit: "g", rest: "Green Moong Dal" },

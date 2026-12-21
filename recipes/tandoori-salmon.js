@@ -8,7 +8,7 @@
     time: "40 min",
     servings: 1,
     difficulty: "Easy",
-    image: "images/tandoori-salmon.png",
+    image: "images/tandoori-salmon.jpg",
     references: ["https://spicecravings.com/tandoori-salmon#recipe"],
     ingredients: [
       {

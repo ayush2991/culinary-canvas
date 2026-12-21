@@ -8,7 +8,7 @@
         time: "20 min",
         servings: "3",
         difficulty: "Easy",
-        image: "images/semiya-upma.png",
+        image: "images/semiya-upma.jpg",
         references: ["https://www.indianhealthyrecipes.com/semiya-upma-vermicelli-upma-recipe/"],
         ingredients: [
             { amount: 1, unit: 'cup', rest: 'Semiya (vermicelli)' },

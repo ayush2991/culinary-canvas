@@ -8,7 +8,7 @@
     time: "45 min",
     servings: "3",
     difficulty: "Easy",
-    image: "images/pasta.png",
+    image: "images/pasta.jpg",
     references: [],
     ingredients: [
       {

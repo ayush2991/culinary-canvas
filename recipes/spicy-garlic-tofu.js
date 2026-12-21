@@ -9,7 +9,7 @@
     time: "20 min",
     servings: "2",
     difficulty: "Easy",
-    image: "images/spicy-garlic-tofu.png",
+    image: "images/spicy-garlic-tofu.jpg",
     references: [],
     ingredients: [
       { amount: 1, unit: 'package', rest: 'firm tofu', note: 'House Foods brand (14oz)' },

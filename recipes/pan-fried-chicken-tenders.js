@@ -9,7 +9,7 @@
         servings: "2",
         difficulty: "Easy",
         references: [],
-        image: "images/pan-fried-chicken-tenders.jpeg",
+        image: "images/pan-fried-chicken-tenders.jpg",
         ingredients: [
             { amount: 350, unit: 'g', rest: 'chicken tenders, cleaned and chopped' },
             { amount: 1, unit: 'tbsp', rest: 'Everest chicken masala' },

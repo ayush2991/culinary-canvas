@@ -8,7 +8,7 @@
     time: "20 min",
     servings: 2,
     difficulty: "Easy",
-    image: "images/ameers-coconut-fish.png",
+    image: "images/ameers-coconut-fish.jpg",
     references: [],
     ingredients: [
       { amount: 2, unit: "", rest: "White fish filets", note: "such as flounder" },

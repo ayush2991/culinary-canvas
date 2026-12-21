@@ -8,7 +8,7 @@
         time: "20 min",
         servings: "2",
         difficulty: "Easy",
-        image: "images/poha.png",
+        image: "images/poha.jpg",
         references: ["https://www.indianhealthyrecipes.com/poha-recipe-kanda-batata-poha/"],
         ingredients: [
             { amount: 1.5, unit: 'cups', rest: 'Poha (beaten rice flakes)', note: 'thick to medium variety' },

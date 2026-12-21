@@ -4,7 +4,7 @@ This file provides guidance to AI coding agents working in this repository.
 
 ## Running the App
 
-No build step required. Serve files via a local web server (required due to CORS restrictions):
+No build step required. You can open `index.html` directly in a browser (`file://`), or optionally serve it via a local web server:
 
 ```bash
 python3 -m http.server 8000
@@ -16,26 +16,41 @@ Then open `http://localhost:8000`.
 
 ## Architecture
 
-This is a static, no-backend recipe gallery. There are three source files:
+This is a static, zero-build, no-backend recipe gallery using classic browser scripts (compatible with both `file://` and HTTP hosting):
 
-- **`index.html`** — Shell with SVG sprites, filter buttons, the recipes grid, and modal markup. Also contains the ordered `<script>` tags that load each recipe file before `script.js`.
-- **`script.js`** — All application logic: recipe registration shim, rendering (home carousels vs. search/filter flat grid), modal with ingredient scaling, search, tag filtering, URL hash routing, and theme toggle.
-- **`styles.css`** — All styling.
+- **`index.html`** — Shell with inline theme bootstrap (prevents light/dark flash), SVG sprites, filter buttons, recipes grid, and modal markup. Loads `recipes/*.js` followed by `js/utils.js`, `js/scaling.js`, `js/filters.js`, `js/modal.js`, and `js/main.js`.
+- **`js/main.js`** — Recipe registration shim, rendering (home collections vs. flat search/filter grid), unified `applyFilters()`, keyboard navigation, and theme toggle.
+- **`js/modal.js`** — Unified responsive recipe modal and shortcuts modal with focus trapping, backdrop close, servings scaling/reset, share/clipboard handling, and URL hash sync.
+- **`js/filters.js`** — `COLLECTIONS` array, combined search + tag intersection (`filterRecipes()`), and collection bucketing (`groupIntoCollections()`).
+- **`js/scaling.js`** — Ingredient parsing, formatting, and serving scaling (`parseMixedNumber()`, `formatNumber()`, `formatAmount()`, `formatStructuredIngredient()`, `scaleIngredient()`).
+- **`js/utils.js`** — `escapeHtml()`, `getInitials()`, `createSlugFromTitle()`, `isImageReference()`, `isSafeUrl()`, and `isTypingElement()`.
+- **`styles.css`** — All styling with light/dark theme tokens and responsive breakpoints.
 - **`recipes/*.js`** — One file per recipe. Each self-registers via `window.registerRecipe`.
+- **`scripts/validate-recipes.mjs`** — Zero-dependency validator for recipe schemas, unique IDs/slugs, categories, tags, images, and `index.html` script references.
+- **`tests/app.test.js`** — Unit tests using `node:test` and `node:assert/strict`.
+
+## Verification Commands
+
+```bash
+npm run validate      # Validate all recipes, assets, and index.html references
+npm test              # Run unit tests
+npm run lint          # Run ESLint
+npm run format:check  # Check Prettier formatting
+```
 
 ### Recipe Registration Flow
 
-Recipe files load before `script.js`. If `registerRecipe` isn't defined yet, recipes push a factory into `window.__preRegisteredRecipes`. When `script.js` loads, it defines `window.registerRecipe` and immediately drains `__preRegisteredRecipes`.
+Recipe files load synchronously before the module `js/main.js` executes, so they push a factory into `window.__preRegisteredRecipes`. When `js/main.js` loads, it defines `window.registerRecipe` and immediately drains `__preRegisteredRecipes`.
 
 ### Home View vs. Search/Filter View
 
-`renderRecipes()` in `script.js` branches on whether a search term or active tag filters exist:
-- **No active search/filter**: Renders curated carousel sections defined by the `COLLECTIONS` array (Indian Homestyle & Curries, Everyday Proteins & Bowls, Morning Rituals & Bowls, Air-Fried & Small Bites, The Café: Sips & Sweets), plus a "Fresh Finds" catch-all for uncategorized recipes.
-- **Active search/filter**: Renders a flat grid with a result count header.
+`renderRecipes()` in `js/main.js` branches on whether a search term or active tag filters exist:
+- **No active search/filter**: Renders curated collection sections defined by `COLLECTIONS` in `js/filters.js` (Indian Homestyle & Curries, Everyday Proteins & Bowls, Morning Rituals & Bowls, Air-Fried & Small Bites, The Café: Sips & Sweets), plus a "Fresh Finds" catch-all for uncategorized recipes.
+- **Active search/filter**: Renders a flat grid with a result count header intersecting both search text and active tags.
 
 ### Ingredient Scaling
 
-Ingredients can be stored as either plain strings or structured objects `{ amount, unit, rest, note }`. The optional `note` field (e.g. `"to taste"`) is shown in parentheses after the ingredient and is never scaled. If `amount` is `null` or omitted, only `rest` (and `note`) are displayed. The `scaleIngredient()` function handles plain strings (including ranges, fractions, and mixed numbers). Structured objects are scaled directly in `openModal()`. The `data-orig` attribute on each `<li>` stores the original value for rescaling.
+Ingredients can be stored as either plain strings or structured objects `{ amount, unit, rest, note }`. The optional `note` field (e.g. `"to taste"`) is shown in parentheses after the ingredient and is never scaled. If `amount` is `null` or omitted, only `rest` (and `note`) are displayed. `scaleIngredient()` handles plain strings (including ranges, fractions, and mixed numbers), and `formatStructuredIngredient()` handles structured objects. Both live in `js/scaling.js`.
 
 ## Adding a New Recipe
 
@@ -70,7 +85,7 @@ Ingredients can be stored as either plain strings or structured objects `{ amoun
 })();
 ```
 
-2. Add a `<script src="recipes/<slug>.js"></script>` tag in `index.html` **before** the `<script src="script.js">` tag.
+2. Add a `<script src="recipes/<slug>.js"></script>` tag in `index.html` **before** the `<script src="js/utils.js"></script>` tag.
 
 3. Place the image (if any) in `images/` (see [Generating Recipe Images](#generating-recipe-images) below).
 
@@ -143,9 +158,9 @@ Do not include any text, watermarks, or logos.
 
 ## Modal Layout
 
-The modal has two layouts driven by `window.innerWidth <= 700`:
-- **Desktop (> 700px)**: Two-pane layout — left pane shows the image/stats/ingredients, right pane shows instructions and references.
-- **Mobile (≤ 700px)**: Single-column layout with collapsible `<details>` sections for ingredients and instructions.
+The recipe modal uses a single DOM structure styled responsively at the `768px` breakpoint:
+- **Desktop (> 768px)**: Two-pane grid — ingredients on the left, instructions and references on the right, each independently scrollable.
+- **Mobile (≤ 768px)**: Bottom-sheet dialog with a single vertically scrollable column.
 
 ## Carousel Collapsibility
 

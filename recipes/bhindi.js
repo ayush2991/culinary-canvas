@@ -8,7 +8,7 @@
     time: "20 min",
     servings: "3",
     difficulty: "Easy",
-    image: "images/bhindi.png",
+    image: "images/bhindi.jpg",
     references: ["images/bhindi-fry-ref.png"],
     ingredients: [
       { amount: 2, unit: 'tbsp', rest: 'cooking oil' },

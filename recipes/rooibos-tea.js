@@ -8,7 +8,7 @@
         time: "12 min",
         servings: "1",
         difficulty: "Easy",
-        image: "images/rooibos-tea.png",
+        image: "images/rooibos-tea.jpg",
         references: [],
         ingredients: [
             { amount: 4, unit: 'tsp', rest: 'loose rooibos tea (Harney & Sons Organic)' },

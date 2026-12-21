@@ -9,7 +9,7 @@
     time: "10 min",
     servings: "1",
     difficulty: "Easy",
-    image: "images/acai-bowl.png",
+    image: "images/acai-bowl.jpg",
     references: [],
     ingredients: [
       { amount: 1, unit: '', rest: 'fresh mango', note: 'for topping' },

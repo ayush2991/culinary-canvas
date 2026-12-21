@@ -8,7 +8,7 @@
     time: "25 min",
     servings: 2,
     difficulty: "Easy",
-    image: "images/oat-egg-scramble.png",
+    image: "images/oat-egg-scramble.jpg",
     references: ["https://www.youtube.com/watch?v=HR8HWvzy1XA"],
     ingredients: [
       { amount: 4, unit: "", rest: "Egg whites" },

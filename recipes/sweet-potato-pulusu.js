@@ -2,8 +2,7 @@
   const recipe = {
     id: 39,
     title: "Sweet Potato Pulusu",
-    description:
-      "Tangy, lightly sweet South Indian stew of tender sweet potatoes simmered with tamarind, jaggery, and aromatic tempering.",
+    description: "Tangy South Indian sweet potato stew with tamarind & jaggery.",
     category: "mains",
     tags: ["dairy-free", "gluten-free"],
     time: "30 min",

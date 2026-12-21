@@ -8,7 +8,7 @@
     time: "5 min",
     servings: "1",
     difficulty: "Easy",
-    image: "images/iced-black-sesame-latte.png",
+    image: "images/iced-black-sesame-latte.jpg",
     references: ["https://www.ohhowcivilized.com/iced-black-sesame-latte/#wprm-recipe-container-29585"],
     ingredients: [
       { amount: 1, unit: 'tbsp', rest: 'black sesame paste', note: 'sugar-free' },

@@ -9,7 +9,7 @@
     servings: "4",
     difficulty: "Easy",
     references: ["https://www.loveandlemons.com/air-fryer-green-beans/"],
-    image: "images/air-fryer-green-beans.jpeg",
+    image: "images/air-fryer-green-beans.jpg",
     ingredients: [
       { amount: 1, unit: "lb", rest: "fresh green beans, trimmed" },
       { amount: null, unit: "", rest: "olive oil" },
