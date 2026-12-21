@@ -100,7 +100,7 @@ Each entry in `references` is either an image path (matched by extension or `ima
 
 ## Generating Recipe Images
 
-When generating hero images for recipes, follow the editorial food-blog aesthetic established in `images/` (for example, `images/sweet-potato-pulusu.jpg`, `images/egg-curry.png`, and `images/palak-matar-dal.png`).
+When generating hero images for recipes, follow the editorial food-blog aesthetic established in `images/` (for example, `images/sweet-potato-pulusu.jpg`, `images/egg-curry.png`, and `images/palak-matar-dal.jpg`).
 
 ### Style Guidelines
 

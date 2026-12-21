@@ -8,7 +8,7 @@
         time: "35 min",
         servings: "3",
         difficulty: "Easy",
-        image: "images/palak-matar-dal.png",
+        image: "images/palak-matar-dal.jpg",
         references: ["images/palak-matar-dal-ref.png"],
         ingredients: [
             { amount: 0.5, unit: 'rice cup', rest: 'Toor dal', note: '' },
