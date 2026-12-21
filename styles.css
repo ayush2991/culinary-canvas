@@ -314,6 +314,12 @@ html[data-theme="dark"] .filter-btn.active,
     border-color: var(--border);
 }
 
+.recipe-card.keyboard-selected {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(212, 163, 115, 0.25), 0 12px 32px rgba(0, 0, 0, 0.1);
+}
+
 .recipe-image {
     height: 160px;
     background: var(--secondary);

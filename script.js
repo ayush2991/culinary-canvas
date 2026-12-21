@@ -19,6 +19,7 @@ if (Array.isArray(window.__preRegisteredRecipes)) {
 let recipes = [];
 let filteredRecipes = [];
 let activeTags = new Set();
+let selectedResultIndex = -1;
 
 // Mapping for Home View bucketing
 const COLLECTIONS = [
@@ -58,7 +59,7 @@ function createRecipeCardHtml(recipe) {
     const tagsHtml = tags.map(t => `<span class="recipe-tag">${t}</span>`).join(' ');
 
     return `
-    <div class="recipe-card" data-id="${recipe.id}" role="button" tabindex="0">
+    <div class="recipe-card" id="recipe-card-${recipe.id}" data-id="${recipe.id}" role="button" tabindex="0">
         <div class="recipe-image">
             ${imageContent}
             ${tagsHtml ? `<div class="recipe-tags">${tagsHtml}</div>` : ''}
@@ -164,10 +165,96 @@ document.addEventListener('click', function (e) {
     if (!isNaN(id)) openModal(id);
 });
 
+// Keyboard search result selection helpers
+function getVisibleResultCards() {
+    return Array.from(document.querySelectorAll('#recipesGrid .recipe-card')).filter(
+        card => !card.closest('.carousel-container.collapsed')
+    );
+}
+
+function clearSelectedResult() {
+    document.querySelectorAll('#recipesGrid .recipe-card.keyboard-selected').forEach(
+        el => el.classList.remove('keyboard-selected')
+    );
+    selectedResultIndex = -1;
+    document.getElementById('searchInput')?.removeAttribute('aria-activedescendant');
+}
+
+function selectResultCard(index) {
+    const cards = getVisibleResultCards();
+    if (!cards.length) {
+        clearSelectedResult();
+        return;
+    }
+    const clamped = Math.max(0, Math.min(index, cards.length - 1));
+    document.querySelectorAll('#recipesGrid .recipe-card.keyboard-selected').forEach(
+        el => el.classList.remove('keyboard-selected')
+    );
+    const card = cards[clamped];
+    card.classList.add('keyboard-selected');
+    selectedResultIndex = clamped;
+    document.getElementById('searchInput')?.setAttribute('aria-activedescendant', card.id);
+    card.scrollIntoView({ block: 'nearest' });
+}
+
 // Keyboard accessibility
 document.addEventListener('keydown', function (e) {
-    if (e.key !== 'Enter' && e.key !== ' ') return;
     const active = document.activeElement;
+    const modalOpen = document.getElementById('recipeModal')?.classList.contains('active');
+    const searchInput = document.getElementById('searchInput');
+
+    if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        const isTyping = active && (
+            active.tagName === 'INPUT' ||
+            active.tagName === 'TEXTAREA' ||
+            active.tagName === 'SELECT' ||
+            active.isContentEditable
+        );
+        if (!isTyping && !modalOpen && searchInput) {
+            e.preventDefault();
+            searchInput.focus();
+            searchInput.select();
+        }
+        return;
+    }
+
+    if (!modalOpen && active === searchInput) {
+        if (e.key === 'ArrowDown') {
+            const cards = getVisibleResultCards();
+            if (cards.length) {
+                e.preventDefault();
+                selectResultCard(selectedResultIndex < 0 ? 0 : selectedResultIndex + 1);
+            }
+            return;
+        }
+        if (e.key === 'ArrowUp') {
+            if (selectedResultIndex > 0) {
+                e.preventDefault();
+                selectResultCard(selectedResultIndex - 1);
+            } else if (selectedResultIndex === 0) {
+                e.preventDefault();
+                clearSelectedResult();
+            }
+            return;
+        }
+        if (e.key === 'Enter' && selectedResultIndex >= 0) {
+            const cards = getVisibleResultCards();
+            const card = cards[selectedResultIndex];
+            if (card) {
+                e.preventDefault();
+                const id = Number(card.dataset.id);
+                if (!isNaN(id)) openModal(id);
+            }
+            return;
+        }
+        if (e.key === 'Escape' && selectedResultIndex >= 0) {
+            e.preventDefault();
+            clearSelectedResult();
+            return;
+        }
+    }
+
+    if (e.key !== 'Enter' && e.key !== ' ') return;
     if (!active) return;
 
     if (active.classList.contains('section-header')) {
@@ -185,7 +272,10 @@ document.addEventListener('keydown', function (e) {
 
 // Wire up search and filter
 const _searchInputEls = document.querySelectorAll('#searchInput');
-_searchInputEls.forEach(el => el.addEventListener('input', searchRecipes));
+_searchInputEls.forEach(el => {
+    el.addEventListener('input', searchRecipes);
+    el.addEventListener('blur', clearSelectedResult);
+});
 
 const _filterContainer = document.querySelector('.filter-buttons');
 if (_filterContainer) {
@@ -223,6 +313,7 @@ function filterRecipesByTags() {
         });
     }
     renderRecipes(filteredRecipes);
+    clearSelectedResult();
 }
 
 function searchRecipes() {
@@ -235,6 +326,7 @@ function searchRecipes() {
     );
 
     renderRecipes(filteredRecipes);
+    clearSelectedResult();
 
     const countEl = document.getElementById('searchCount');
     if (countEl) {
