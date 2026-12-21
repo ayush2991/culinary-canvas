@@ -77,6 +77,7 @@ Ingredients can be stored as either plain strings or structured objects `{ amoun
 ### Writing Instructions
 
 - Keep steps brief, direct, and unlabeled—avoid `"Label: ..."` prefixes (for example, prefer shorter individual steps like in `recipes/egg-curry.js` over fewer verbose ones).
+- Keep steps non-verbose and skip obvious appliance or prep mechanics (for example, don't explain how to seal or open an Instant Pot, or how to rinse rice until the water runs clear).
 
 ### Recipe IDs
 
