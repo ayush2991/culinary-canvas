@@ -536,6 +536,60 @@ html[data-theme="dark"] .recipe-tag,
     transform: scale(1.05);
 }
 
+/* ── Keyboard Shortcuts Modal ── */
+.shortcuts-modal-content {
+    max-width: 440px;
+    padding: 2rem 2rem 1.75rem;
+}
+
+.shortcuts-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.shortcuts-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.92rem;
+    color: var(--text);
+}
+
+.shortcuts-list li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.shortcut-keys {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.shortcuts-list kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.75rem;
+    padding: 0.2rem 0.5rem;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-bottom-width: 2px;
+    border-radius: 6px;
+}
+
 /* ── Desktop modal: flex-column shell ── */
 .modal-content.desktop-modal {
     padding: 0;

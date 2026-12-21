@@ -198,19 +198,49 @@ function selectResultCard(index) {
 }
 
 // Keyboard accessibility
+function isTypingElement(el) {
+    return el && (
+        el.tagName === 'INPUT' ||
+        el.tagName === 'TEXTAREA' ||
+        el.tagName === 'SELECT' ||
+        el.isContentEditable
+    );
+}
+
+function closeShortcutsModal() {
+    document.getElementById('shortcutsModal')?.classList.remove('active');
+}
+
+function toggleShortcutsModal() {
+    const el = document.getElementById('shortcutsModal');
+    if (el) el.classList.toggle('active');
+}
+
+document.getElementById('shortcutsModal')?.addEventListener('click', (e) => {
+    if (e.target.id === 'shortcutsModal') closeShortcutsModal();
+});
+
 document.addEventListener('keydown', function (e) {
     const active = document.activeElement;
     const modalOpen = document.getElementById('recipeModal')?.classList.contains('active');
+    const shortcutsOpen = document.getElementById('shortcutsModal')?.classList.contains('active');
     const searchInput = document.getElementById('searchInput');
+    const hasModifier = e.metaKey || e.ctrlKey || e.altKey;
 
-    if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey) {
-        const isTyping = active && (
-            active.tagName === 'INPUT' ||
-            active.tagName === 'TEXTAREA' ||
-            active.tagName === 'SELECT' ||
-            active.isContentEditable
-        );
-        if (!isTyping && !modalOpen && searchInput) {
+    if (e.key === '?' && !hasModifier && !isTypingElement(active)) {
+        e.preventDefault();
+        toggleShortcutsModal();
+        return;
+    }
+
+    if (e.key.toLowerCase() === 't' && !hasModifier && !e.shiftKey && !isTypingElement(active)) {
+        e.preventDefault();
+        document.getElementById('themeToggle')?.click();
+        return;
+    }
+
+    if (e.key === '/' && !hasModifier) {
+        if (!isTypingElement(active) && !modalOpen && !shortcutsOpen && searchInput) {
             e.preventDefault();
             searchInput.focus();
             searchInput.select();
@@ -218,7 +248,7 @@ document.addEventListener('keydown', function (e) {
         return;
     }
 
-    if (!modalOpen && active === searchInput) {
+    if (!modalOpen && !shortcutsOpen && active === searchInput) {
         if (e.key === 'ArrowDown') {
             const cards = getVisibleResultCards();
             if (cards.length) {
@@ -616,7 +646,13 @@ function closeModal() {
 }
 
 document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeModal();
+    if (e.key !== 'Escape') return;
+    const shortcutsModal = document.getElementById('shortcutsModal');
+    if (shortcutsModal?.classList.contains('active')) {
+        closeShortcutsModal();
+        return;
+    }
+    closeModal();
 });
 
 function createSlugFromTitle(title) {
