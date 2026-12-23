@@ -6,7 +6,7 @@
     "validate": "node scripts/validate-recipes.mjs",
     "test": "node --test tests/*.test.js",
     "lint": "eslint js recipes scripts tests eslint.config.mjs",
-    "format:check": "prettier --check js scripts tests index.html styles.css"
+    "format:check": "prettier --check js scripts tests index.html theme.css styles.css"
   },
   "devDependencies": {
     "@eslint/js": "^9.0.0",

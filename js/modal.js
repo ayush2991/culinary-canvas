@@ -97,7 +97,7 @@
         return `
           <li class="reference-item">
             <a href="${escaped}" target="_blank" rel="noopener noreferrer" class="reference-link">
-              <svg width="14" height="14" aria-hidden="true"><use href="#icon-share" /></svg>
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-share" /></svg>
               <span>${escaped}</span>
             </a>
           </li>`;
@@ -194,7 +194,7 @@
         <div class="modal-header-top">
           <h2 id="modalTitle" class="modal-title">${titleHtml}</h2>
           <button type="button" id="shareRecipeBtn" class="share-btn">
-            <svg width="16" height="16" aria-hidden="true"><use href="#icon-share" /></svg>
+            <svg class="icon icon-md" aria-hidden="true"><use href="#icon-share" /></svg>
             <span class="share-btn-label">Share</span>
           </button>
         </div>

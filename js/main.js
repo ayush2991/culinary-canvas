@@ -74,11 +74,11 @@
           <p class="recipe-description" title="${description}">${description}</p>
           <div class="recipe-meta">
             <div class="meta-item">
-              <svg width="14" height="14" aria-hidden="true"><use href="#icon-time" /></svg>
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-time" /></svg>
               ${time}
             </div>
             <div class="meta-item">
-              <svg width="14" height="14" aria-hidden="true"><use href="#icon-users" /></svg>
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-users" /></svg>
               ${servings}
             </div>
           </div>
@@ -95,7 +95,7 @@
             <h2 class="section-title">${escapeHtml(title)}</h2>
             <span class="section-count">${items.length} ${label}</span>
           </div>
-          <svg class="section-chevron" width="20" height="20" aria-hidden="true"><use href="#icon-chevron-down" /></svg>
+          <svg class="icon icon-lg section-chevron" aria-hidden="true"><use href="#icon-chevron-down" /></svg>
         </div>
         <div class="carousel-track multi-row">
           ${items.map(createRecipeCardHtml).join("")}
@@ -252,7 +252,7 @@
 
     const applyTheme = (t) => {
       root.setAttribute("data-theme", t);
-      btn.innerHTML = `<svg width="20" height="20" aria-hidden="true"><use href="#icon-${t === "dark" ? "sun" : "moon"}" /></svg>`;
+      btn.innerHTML = `<svg class="icon icon-lg" aria-hidden="true"><use href="#icon-${t === "dark" ? "sun" : "moon"}" /></svg>`;
       btn.setAttribute(
         "aria-label",
         `Switch to ${t === "dark" ? "light" : "dark"} mode`

@@ -24,7 +24,8 @@ This is a static, zero-build, no-backend recipe gallery using classic browser sc
 - **`js/filters.js`** — `COLLECTIONS` array, combined search + tag intersection (`filterRecipes()`), and collection bucketing (`groupIntoCollections()`).
 - **`js/scaling.js`** — Ingredient parsing, formatting, and serving scaling (`parseMixedNumber()`, `formatNumber()`, `formatAmount()`, `formatStructuredIngredient()`, `scaleIngredient()`).
 - **`js/utils.js`** — `escapeHtml()`, `getInitials()`, `createSlugFromTitle()`, `isImageReference()`, `isSafeUrl()`, and `isTypingElement()`.
-- **`styles.css`** — All styling with light/dark theme tokens and responsive breakpoints.
+- **`theme.css`** — Single source of truth for all design tokens: light/dark theme colors, surfaces, scrims, shadows/focus rings, typography roles (`--font-*`, `--text-*`, `--weight-*`, `--leading-*`, `--tracking-*`), 4px spacing scale (`--space-*`), radii (`--radius-*`), border widths, icon/control/badge sizes, layout constants, z-index layers, blur, opacity, and motion tokens. Always consume tokens from `theme.css` (and `.icon-sm`/`.icon-md`/`.icon-lg` for SVGs); never hardcode raw hex/`rgba` colors, raw font sizes/line-heights, raw border-radii, inline shadow blocks, or static spacing/radius offsets in `styles.css`, `index.html`, or JS templates.
+- **`styles.css`** — Component and layout styling consuming tokens from `theme.css` and responsive breakpoints.
 - **`recipes/*.js`** — One file per recipe. Each self-registers via `window.registerRecipe`.
 - **`scripts/validate-recipes.mjs`** — Zero-dependency validator for recipe schemas, unique IDs/slugs, categories, tags, images, and `index.html` script references.
 - **`tests/app.test.js`** — Unit tests using `node:test` and `node:assert/strict`.
